@@ -1,0 +1,34 @@
+{
+    "review_disagreements": [
+        {
+            "review_id": "191f09aeef",
+            "nb_pred": "Very good",
+            "svm_pred": "Good",
+            "why": "Naive Bayes predicted Very good, while SVM predicted Good. The review contains repeated occurrences of 'good' and 'great'. The two models may assign different weights to these individual words, leading to different predicted classes."
+        },
+        {
+            "review_id": "2808af04bd",
+            "nb_pred": "Very good",
+            "svm_pred": "Bad",
+            "why": "Naive Bayes predicted Very good, while SVM predicted Bad. The review contains positive words such as 'good' and 'better', alongside negative words such as 'mediocre', 'average', and 'bland'. The models may assign different weights to these individual words."
+        },
+        {
+            "review_id": "219cfc48d9",
+            "nb_pred": "Excellent",
+            "svm_pred": "Very good",
+            "why": "Naive Bayes predicted Excellent, while SVM predicted Very good. The review contains strongly positive individual words such as 'best', 'wonderful', 'love', and 'recommended'. The models may weight these words differently when selecting between the two classes."
+        },
+        {
+            "review_id": "7f16a692d3",
+            "nb_pred": "Very good",
+            "svm_pred": "Excellent",
+            "why": "Naive Bayes predicted Very good, while SVM predicted Excellent. The review contains positive words such as 'worth' and 'good'. The different predictions may result from differences in how the two models weight these individual words."
+        },
+        {
+            "review_id": "b88e981bac",
+            "nb_pred": "Very good",
+            "svm_pred": "Bad",
+            "why": "Naive Bayes predicted Very good, while SVM predicted Bad. The review contains negative words such as 'overpriced', 'bland', and 'tiny', as well as the positive word 'friendly'. The models may assign different weights to these individual words."
+        }
+    ]
+}
