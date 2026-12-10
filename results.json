@@ -55,17 +55,17 @@
       "cost": 0.4064
     },
     "hgb": {
-      "auc": 0.9339,
-      "recall_at_15": 0.6022,
-      "brier": 0.0747,
-      "cost": 0.2435
+      "auc": 0.9343,
+      "recall_at_15": 0.6069,
+      "brier": 0.0745,
+      "cost": 0.2443
     },
     "knn_fixed": {
-      "k": null,
-      "auc": null,
-      "recall_at_15": null,
-      "brier": null,
-      "cost": null
+      "k": 25,
+      "auc": 0.861,
+      "recall_at_15": 0.5098,
+      "brier": 0.1123,
+      "cost": 0.3938
     },
     "local_k": {
       "auc": null,
@@ -74,10 +74,13 @@
       "cost": null
     },
     "nn": {
-      "auc": null,
-      "recall_at_15": null,
-      "hidden_layers": [],
-      "early_stopping": null
+      "auc": 0.9248,
+      "recall_at_15": 0.5928,
+      "hidden_layers": [
+        64,
+        32
+      ],
+      "early_stopping": true
     }
   },
   "knn_scaling": "scaled",
@@ -174,8 +177,8 @@
     }
   ],
   "nn_scaling": {
-    "auc_scaled": null,
-    "auc_unscaled": null
+    "auc_scaled": 0.9248,
+    "auc_unscaled": 0.8815
   },
   "nn_decision": "do_not_deploy",
   "decision": {

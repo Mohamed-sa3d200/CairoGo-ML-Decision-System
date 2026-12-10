@@ -8,14 +8,14 @@
 | Student ID | Role | Primary Responsibilities |
 |---|---|---|
 | `20230558` | Team Leader (Member 1) | Data audit (join loss, unit shift, leakage, confounding, MNAR) and shared cleaning (`src/audit/clean.py`, `notebooks/member1_audit.ipynb`) |
-| `20231062` | Member 2 | Failure prediction modeling, chronological validation, final model training & serialization (`notebooks/member2_model.ipynb`, `src/models/train_model.py`, `src/models/predict.py`) |
+| `20231062` | Member 2 | Failure prediction modeling, chronological validation, final model training & serialization (`notebooks/member2_model.ipynb`, `train_final_model.py`, `predict.py`) |
 | `20231141` | Member 3 | Customer segmentation (`KMeans`, `k=5`), adaptive `Local-k` evaluation, and segment-quota decision analysis (`notebooks/member3_work.py`, `segments.csv`) |
 | `20231026` | Member 4 | NLP review classification (`MultinomialNB`, `LinearSVC`), disagreement analysis, and recent-period policy & bootstrap evaluation (`notebooks/team_analysis.ipynb`, `policy_outputs/`) |
 | `20231021` | Member 5 | V4 decision policy (`policy.py`, `build_history.py`, `decisions.csv`), FastAPI service (`service/`), Docker packaging, and Streamlit dashboard (`dashboard/`) |
 
 ## Final Model & Decision Policy
 
-- **Final Model:** `HistGradientBoostingClassifier(random_state=0)` inside a scikit-learn `ColumnTransformer` + `Pipeline` (`src/models/final_model.joblib`), trained on 28,260 cleaned historical trips (`trips.csv`) using 12 request-time features (7 numeric, 5 categorical). Validation `ROC-AUC = 0.9339`, `Recall@15 = 0.6022`, `Brier = 0.0747`. Recent-period (`recent_labelled.csv`, 3,544 rows) `Recall@15 = 0.6606` (95% bootstrap CI `[0.6309, 0.6859]`).
+- **Final Model:** `HistGradientBoostingClassifier(random_state=0)` inside a scikit-learn `ColumnTransformer` + `Pipeline` (`model.joblib`, rebuilt with `train_final_model.py`), trained on 28,260 cleaned historical trips (`trips.csv`) using 12 request-time features (7 numeric, 5 categorical). Validation `ROC-AUC = 0.9343`, `Recall@15 = 0.6069`, `Brier = 0.0745`. Recent-period (`recent_labelled.csv`, 3,544 rows) `Recall@15 = 0.6606` (95% bootstrap CI `[0.6309, 0.6859]`).
 - **Final Decision Policy:** `lambda_price_search` (`proposed` in `policy.py`), searching `LAMBDAS = [0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 5.0]` to maximize simulated expected incremental benefit (`EIB = p_fail * effectiveness * est_loss - cost`) subject to 15% batch capacity and 3.0 EGP/request budget.
 
 ## Operational Recommendation
