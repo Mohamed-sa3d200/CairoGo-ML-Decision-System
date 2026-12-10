@@ -7,7 +7,7 @@ def clean(requests, zones, drivers):
     df["pickup_zone"] = df["pickup_zone"].replace(old_to_new)
     df["dropoff_zone"] = df["dropoff_zone"].replace(old_to_new)
 
-    df_fare_per_km = df["est_fare"] / df["distance_km"]
+    df_fare_per_km = df["est_fare"] / df["distance_km"].replace(0, float("nan"))
     shifted = df_fare_per_km > 100
     df.loc[shifted, "est_fare"] = df.loc[shifted, "est_fare"] / 100
 

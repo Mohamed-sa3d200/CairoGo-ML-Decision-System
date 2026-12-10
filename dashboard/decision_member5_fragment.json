@@ -1,0 +1,59 @@
+{
+ "decision": {
+  "rules_version": "V4",
+  "policy_name": "lambda_price_search",
+  "public_holdout": {
+   "n_requests": 2958,
+   "capacity": 443,
+   "budget": 8874.0,
+   "n_actions": 363,
+   "total_cost": 8870.0,
+   "est_benefit": {
+    "no_action": 0.0,
+    "top_risk_contact": 4330.76,
+    "cost_aware": 10518.73,
+    "proposed": 11038.68
+   }
+  },
+  "segments_analysis": {
+   "segment_table": [
+    {
+     "cluster": -1,
+     "n_requests": 83,
+     "mean_est_loss": 53.25,
+     "share_actioned": 0.0
+    },
+    {
+     "cluster": 0,
+     "n_requests": 936,
+     "mean_est_loss": 118.77,
+     "share_actioned": 0.0855
+    },
+    {
+     "cluster": 1,
+     "n_requests": 872,
+     "mean_est_loss": 120.49,
+     "share_actioned": 0.0837
+    },
+    {
+     "cluster": 2,
+     "n_requests": 612,
+     "mean_est_loss": 110.65,
+     "share_actioned": 0.1977
+    },
+    {
+     "cluster": 3,
+     "n_requests": 337,
+     "mean_est_loss": 108.04,
+     "share_actioned": 0.1899
+    },
+    {
+     "cluster": 4,
+     "n_requests": 118,
+     "mean_est_loss": 108.56,
+     "share_actioned": 0.2119
+    }
+   ]
+  }
+ }
+}

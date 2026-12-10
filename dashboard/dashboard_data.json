@@ -1,0 +1,62 @@
+{
+ "baselines": {
+  "no_action": {
+   "est_benefit": 0,
+   "n_actions": 0,
+   "total_cost": 0.0
+  },
+  "top_risk_contact": {
+   "est_benefit": 4330.76,
+   "n_actions": 443,
+   "total_cost": 2215.0
+  },
+  "cost_aware": {
+   "est_benefit": 10518.73,
+   "n_actions": 297,
+   "total_cost": 8870.0
+  },
+  "proposed": {
+   "est_benefit": 11038.68,
+   "n_actions": 363,
+   "total_cost": 8870.0
+  }
+ },
+ "segment_table": [
+  {
+   "cluster": -1,
+   "n_requests": 83,
+   "mean_est_loss": 53.25,
+   "share_actioned": 0.0
+  },
+  {
+   "cluster": 0,
+   "n_requests": 936,
+   "mean_est_loss": 118.77,
+   "share_actioned": 0.0855
+  },
+  {
+   "cluster": 1,
+   "n_requests": 872,
+   "mean_est_loss": 120.49,
+   "share_actioned": 0.0837
+  },
+  {
+   "cluster": 2,
+   "n_requests": 612,
+   "mean_est_loss": 110.65,
+   "share_actioned": 0.1977
+  },
+  {
+   "cluster": 3,
+   "n_requests": 337,
+   "mean_est_loss": 108.04,
+   "share_actioned": 0.1899
+  },
+  {
+   "cluster": 4,
+   "n_requests": 118,
+   "mean_est_loss": 108.56,
+   "share_actioned": 0.2119
+  }
+ ]
+}

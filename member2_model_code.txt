@@ -1,0 +1,245 @@
+
+
+### CELL 0 [markdown]
+# Member 2: Model Training & Evaluation
+
+## Step 1: Load and clean
+
+
+### CELL 1 [code]
+import pandas as pd
+import numpy as np
+from clean import clean
+
+path = "../data/pack/CairoGo_pack_v08/"
+trips = pd.read_csv(path + "trips.csv")
+holdout = pd.read_csv(path + "holdout_inputs.csv")
+zones = pd.read_csv(path + "zones.csv")
+drivers = pd.read_csv(path + "drivers.csv")
+
+trips_clean = clean(trips, zones, drivers)
+holdout_clean = clean(holdout, zones, drivers)
+
+zone_type_map = dict(zip(zones["zone_name"], zones["zone_type"]))
+
+for df in [trips_clean, holdout_clean]:
+    df["pickup_zone_type"] = df["pickup_zone"].map(zone_type_map)
+    df["dropoff_zone_type"] = df["dropoff_zone"].map(zone_type_map)
+
+print(trips_clean.shape, holdout_clean.shape)
+print(holdout_clean["pickup_zone_type"].value_counts())
+
+
+### CELL 2 [markdown]
+## Step 2: Time-based split (oldest 80% train, newest 20% valid)
+
+
+### CELL 3 [code]
+trips_clean = trips_clean.sort_values("request_ts").reset_index(drop=True)
+
+cut = int(len(trips_clean) * 0.8)
+train = trips_clean.iloc[:cut]
+valid = trips_clean.iloc[cut:]
+
+print("Train:", len(train), train["request_ts"].min(), "to", train["request_ts"].max())
+print("Valid:", len(valid), valid["request_ts"].min(), "to", valid["request_ts"].max())
+print("Failure rate train:", train["request_failed"].mean())
+print("Failure rate valid:", valid["request_failed"].mean())
+
+
+### CELL 4 [markdown]
+## Step 3: Features
+
+
+### CELL 5 [code]
+number_features = [
+    'distance_km',
+    'surge_multiplier',
+    'est_fare', 'eta_estimate_min',
+    'rating', 'weather_missing',
+    'rating_missing'
+]
+
+category_features = [
+    "pickup_zone_type",
+    "dropoff_zone_type",
+    "weather", "payment_method",
+    "service_level"]
+
+features = number_features + category_features
+
+train_X = train[features]
+train_Y = train["request_failed"]
+
+valid_X = valid[features]
+valid_Y = valid["request_failed"]
+
+print(train_X.shape, valid_X.shape)
+
+
+### CELL 6 [markdown]
+## Step 4: Preprocessing
+
+
+### CELL 7 [code]
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import make_pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+
+number_steps = make_pipeline(
+    SimpleImputer(strategy="median"),
+    StandardScaler()
+)
+
+category_steps = make_pipeline(
+    SimpleImputer(strategy="most_frequent"),
+    OneHotEncoder(handle_unknown="ignore")
+)
+
+preprocess = ColumnTransformer([
+    ("num", number_steps, number_features),
+    ("cat", category_steps, category_features)
+])
+
+preprocess
+
+
+### CELL 8 [markdown]
+## Step 5: Baseline model (Logistic Regression)
+
+
+### CELL 9 [code]
+from sklearn.linear_model import LogisticRegression
+
+model = make_pipeline(preprocess, LogisticRegression(max_iter=1000))
+
+model.fit(train_X, train_Y)
+
+valid_probabilities = model.predict_proba(valid_X)[:, 1]
+
+print(len(valid_probabilities))
+print(valid_probabilities[:5])
+
+
+### CELL 10 [markdown]
+## Step 6: Evaluate (AUC and recall@15)
+
+
+### CELL 11 [code]
+from sklearn.metrics import roc_auc_score
+
+logistic_auc = roc_auc_score(valid_Y, valid_probabilities)
+print("AUC:", logistic_auc)
+
+
+### CELL 12 [code]
+def recall_at_15(truth, probs):
+    k = int(len(probs) * 0.15)
+    top = np.argsort(-probs)[:k]
+    return truth.iloc[top].sum() / truth.sum()
+
+logistic_recall = recall_at_15(valid_Y, valid_probabilities)
+print("Recall@15:", logistic_recall)
+
+
+### CELL 13 [markdown]
+## Step 7: Second model (Gradient Boosting)
+
+
+### CELL 14 [code]
+from sklearn.ensemble import HistGradientBoostingClassifier
+
+model2 = make_pipeline(preprocess, HistGradientBoostingClassifier(random_state=0))
+
+model2.fit(train_X, train_Y)
+
+valid_probabilities2 = model2.predict_proba(valid_X)[:, 1]
+
+hgb_auc = roc_auc_score(valid_Y, valid_probabilities2)
+hgb_recall = recall_at_15(valid_Y, valid_probabilities2)
+
+print("AUC:", hgb_auc)
+print("Recall@15:", hgb_recall)
+
+
+### CELL 15 [markdown]
+## Step 8: Comparison
+
+
+### CELL 16 [code]
+results = pd.DataFrame({
+    "model": [
+        "Logistic Regression",
+        "Gradient Boosting"
+    ],
+    "AUC": [
+        logistic_auc,
+        hgb_auc
+    ],
+    "recall@15": [
+        logistic_recall,
+        hgb_recall
+    ]
+})
+
+print(results.round(4))
+
+
+### CELL 17 [markdown]
+## Step 9: Final model and holdout predictions
+
+
+### CELL 18 [code]
+final_model = make_pipeline(preprocess, HistGradientBoostingClassifier(random_state=0))
+
+final_model.fit(trips_clean[features], trips_clean["request_failed"])
+
+holdout_probabilities = final_model.predict_proba(holdout_clean[features])[:, 1]
+
+holdout_predictions = pd.DataFrame({
+    "trip_id": holdout_clean["trip_id"],
+    "p_fail": holdout_probabilities
+})
+
+holdout_predictions.to_csv("holdout_predictions.csv", index=False)
+
+print(holdout_predictions.shape)
+print(holdout_predictions.head())
+print("Average p_fail:", holdout_predictions["p_fail"].mean())
+
+
+### CELL 19 [markdown]
+## Conclusion
+
+We compared two models using a time-based split: we trained on the oldest 80% of trips (May 1 – Aug 7) and tested on the newest 20% (Aug 7 – Aug 29). We split by time because the holdout trips are from September, after all training data, so the test should copy that situation.
+
+| Model | AUC | Recall@15 |
+|---|---|---|
+| Logistic Regression | 0.827 | 0.377 |
+| Gradient Boosting | 0.934 | 0.602 |
+
+Gradient Boosting is clearly better on both scores. When we check only the riskiest 15% of trips, it catches about 60% of all failures, while Logistic Regression catches about 38%. This is probably because tree models can learn combinations of features (for example long distance together with bad weather), while Logistic Regression only draws one straight line.
+
+We chose Gradient Boosting as the final model. We retrained it on all of trips and predicted the 2958 holdout trips. The predictions are saved in holdout_predictions.csv (trip_id, p_fail). The average predicted failure probability is 0.214, close to the real failure rate in trips (0.23), which suggests the predictions are reasonable.
+
+
+### CELL 20 [markdown]
+## Step 10: Self-reported holdout recall
+
+
+### CELL 21 [code]
+recent = pd.read_csv(path + "recent_labelled.csv")
+recent_clean = clean(recent, zones, drivers)
+
+recent_clean["pickup_zone_type"] = recent_clean["pickup_zone"].map(zone_type_map)
+recent_clean["dropoff_zone_type"] = recent_clean["dropoff_zone"].map(zone_type_map)
+
+recent_probabilities = final_model.predict_proba(recent_clean[features])[:, 1]
+
+self_reported_holdout_recall = recall_at_15(recent_clean["request_failed"], recent_probabilities)
+print("Self-reported holdout recall:", self_reported_holdout_recall)
+
+
+### CELL 22 [markdown]
+We estimate holdout recall@15 as 0.659: the final model scored on recent_labelled (Aug 30 – Sep 12), which the model never saw and which is closest in time to the holdout (Sep 13 – 26). On the earlier validation split, recall was 0.602, so we expect the true holdout recall to be roughly between 0.60 and 0.66.

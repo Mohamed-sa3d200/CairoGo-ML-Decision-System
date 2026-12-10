@@ -1,0 +1,25 @@
+legacy_name,zone_name,zone_type
+Downtown,Downtown,downtown
+Zamalek,Zamalek,downtown
+Garden City,Garden City District,downtown
+Abdeen,Abdeen,downtown
+Shubra,Shubra,downtown
+Ramses,Ramses,downtown
+Maadi,Maadi,midtown
+Nasr City,Nasr City,midtown
+Heliopolis,Heliopolis,midtown
+Mohandessin,Mohandessin,midtown
+Dokki,Dokki,midtown
+Agouza,Agouza,midtown
+New Cairo,New Cairo District,new_city
+6th October,6th October,new_city
+Sheikh Zayed,Sheikh Zayed,new_city
+Shorouk,Shorouk,new_city
+Obour,Obour,new_city
+Madinaty,Madinaty,new_city
+Helwan,Helwan,suburb
+Tora,Tora,suburb
+Badr City,Badr City,suburb
+Qalyub,Qalyub District,suburb
+Khanka,Khanka,suburb
+Cairo Airport,Cairo Airport,airport

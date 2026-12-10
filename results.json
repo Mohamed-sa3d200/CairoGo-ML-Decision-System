@@ -1,34 +1,270 @@
 {
-    "review_disagreements": [
-        {
-            "review_id": "191f09aeef",
-            "nb_pred": "Very good",
-            "svm_pred": "Good",
-            "why": "Naive Bayes predicted Very good, while SVM predicted Good. The review contains repeated occurrences of 'good' and 'great'. The two models may assign different weights to these individual words, leading to different predicted classes."
-        },
-        {
-            "review_id": "2808af04bd",
-            "nb_pred": "Very good",
-            "svm_pred": "Bad",
-            "why": "Naive Bayes predicted Very good, while SVM predicted Bad. The review contains positive words such as 'good' and 'better', alongside negative words such as 'mediocre', 'average', and 'bland'. The models may assign different weights to these individual words."
-        },
-        {
-            "review_id": "219cfc48d9",
-            "nb_pred": "Excellent",
-            "svm_pred": "Very good",
-            "why": "Naive Bayes predicted Excellent, while SVM predicted Very good. The review contains strongly positive individual words such as 'best', 'wonderful', 'love', and 'recommended'. The models may weight these words differently when selecting between the two classes."
-        },
-        {
-            "review_id": "7f16a692d3",
-            "nb_pred": "Very good",
-            "svm_pred": "Excellent",
-            "why": "Naive Bayes predicted Very good, while SVM predicted Excellent. The review contains positive words such as 'worth' and 'good'. The different predictions may result from differences in how the two models weight these individual words."
-        },
-        {
-            "review_id": "b88e981bac",
-            "nb_pred": "Very good",
-            "svm_pred": "Bad",
-            "why": "Naive Bayes predicted Very good, while SVM predicted Bad. The review contains negative words such as 'overpriced', 'bland', and 'tiny', as well as the positive word 'friendly'. The models may assign different weights to these individual words."
-        }
+  "team_id": "20230558",
+  "version": 8,
+  "self_reported_holdout_recall": 0.6606,
+  "join": {
+    "unmatched_before": 0.116065,
+    "unmatched_zones": [
+      "Garden City",
+      "New Cairo",
+      "Qalyub"
+    ],
+    "fix": "Mapped legacy_name to official zone_name from zones.csv in src/audit/clean.py (0 unmatched after repair; 0.204636 of rows affected across pickup or dropoff)."
+  },
+  "shift": {
+    "field": "est_fare",
+    "day_estimate": "2026-08-30",
+    "detail": {
+      "trips_median_fare_per_km": 9.2304,
+      "recent_median_fare_per_km": 908.3985,
+      "factor": 98.4135,
+      "first_shifted_ts": "2026-08-30 00:17:25"
+    }
+  },
+  "leakage": {
+    "columns_removed": [
+      "actual_trip_time_min",
+      "cancel_reason",
+      "trip_rating",
+      "support_ticket_flag"
+    ],
+    "single_feature_auc": {
+      "actual_trip_time_min": 1.0,
+      "cancel_reason": 1.0,
+      "trip_rating": 0.8508,
+      "support_ticket_flag": 0.6194
+    }
+  },
+  "mnar": {
+    "weather_missing_share": 0.068825,
+    "weather_missing_fail_diff": 0.036314,
+    "rating_missing_share": 0.09954,
+    "rating_missing_fail_diff": 0.03793,
+    "interpretation": "informative"
+  },
+  "confounding": {
+    "global_slope": -0.178224,
+    "within_slope": 0.47643,
+    "confounder": "pickup_zone_type"
+  },
+  "validation": {
+    "logistic": {
+      "auc": 0.8269,
+      "recall_at_15": 0.3774,
+      "brier": 0.1298,
+      "cost": 0.4064
+    },
+    "hgb": {
+      "auc": 0.9339,
+      "recall_at_15": 0.6022,
+      "brier": 0.0747,
+      "cost": 0.2435
+    },
+    "knn_fixed": {
+      "k": null,
+      "auc": null,
+      "recall_at_15": null,
+      "brier": null,
+      "cost": null
+    },
+    "local_k": {
+      "auc": null,
+      "recall_at_15": null,
+      "brier": null,
+      "cost": null
+    },
+    "nn": {
+      "auc": null,
+      "recall_at_15": null,
+      "hidden_layers": [],
+      "early_stopping": null
+    }
+  },
+  "knn_scaling": "scaled",
+  "investigation": {
+    "recall_before_fix": 0.146305,
+    "recall_after_fix": 0.351433
+  },
+  "local_k": {
+    "k_selected_on": "train_only",
+    "n_resamples": 6,
+    "delta_cost_mean": -0.003161,
+    "delta_cost_std": 0.014622,
+    "claim": "no difference",
+    "mean_k_by_zone_type": {
+      "airport": 7.664,
+      "downtown": 5.813,
+      "midtown": 13.798,
+      "new_city": 8.414,
+      "suburb": 7.969
+    },
+    "failure_case_trip_ids": [
+      128169,
+      127243,
+      124765
+    ],
+    "failure_reasons": [
+      "Trip 128169 failed (driver_rejected) on a 6.8 km midtown request with ETA 11.5 min, yet its three nearest training neighbours carried consensus 0.00 to 0.00, so Local-k scored it 0.00 and missed the failure.",
+      "Trip 127243 completed on a 36.4 km airport request with ETA 5.6 min, yet its three nearest training neighbours carried consensus 1.00 to 1.00, so Local-k scored it 1.00 and raised a false alarm.",
+      "Trip 124765 failed (driver_rejected) on a 18.6 km downtown request with ETA 7.2 min, yet its three nearest training neighbours carried consensus 0.00 to 0.00, so Local-k scored it 0.00 and missed the failure."
     ]
+  },
+  "segmentation": {
+    "method": "KMeans on StandardScaler-transformed customer profiles (k swept 2-10, n_init=10, seed=42); cluster numbering by size",
+    "k": 5,
+    "features": [
+      "log_requests",
+      "fail_rate",
+      "distance_mean",
+      "fare_mean",
+      "eta_mean",
+      "surge_mean",
+      "recency_days",
+      "night_share",
+      "n_distinct_zones",
+      "comfort_share",
+      "zt_downtown",
+      "zt_midtown",
+      "zt_new_city",
+      "zt_suburb",
+      "zt_airport"
+    ],
+    "scaled": true,
+    "silhouette": 0.2003,
+    "stability_ari": 0.9448,
+    "stability_method": "20 bootstrap refits of KMeans on 80% customer subsamples; ARI between the full-fit labels and each refit's labels predicted for all customers; reported value is the mean ARI"
+  },
+  "segment_interpretations": {
+    "0": "Cluster 0 is the average-failure midtown-commuter customers segment: 84% of their requests start in that zone type, their failure rate is 18.2% against 22.0% overall, with mean trip distance 9.3 km and mean fare 94 EGP over 1803 customers.",
+    "1": "Cluster 1 is the low-failure downtown-core customers segment: 84% of their requests start in that zone type, their failure rate is 10.7% against 22.0% overall, with mean pickup ETA 11.6 min and mean surge multiplier 1.35 over 1602 customers.",
+    "2": "Cluster 2 is the high-failure new-city customers segment: 79% of their requests start in that zone type, their failure rate is 33.2% against 22.0% overall, with mean pickup ETA 6.8 min and mean trip distance 13.5 km over 1173 customers.",
+    "3": "Cluster 3 is the high-failure suburban customers segment: 77% of their requests start in that zone type, their failure rate is 35.7% against 22.0% overall, with mean pickup ETA 6.3 min and mean trip distance 15.2 km over 601 customers.",
+    "4": "Cluster 4 is the high-failure airport customers segment: 75% of their requests start in that zone type, their failure rate is 40.2% against 22.0% overall, with mean trip distance 19.0 km and mean pickup ETA 6.5 min over 197 customers."
+  },
+  "review_disagreements": [
+    {
+      "review_id": "191f09aeef",
+      "nb_pred": "Very good",
+      "svm_pred": "Good",
+      "why": "Naive Bayes predicted Very good, while SVM predicted Good. The review contains repeated occurrences of 'good' and 'great'. The two models may assign different weights to these individual words, leading to different predicted classes."
+    },
+    {
+      "review_id": "2808af04bd",
+      "nb_pred": "Very good",
+      "svm_pred": "Bad",
+      "why": "Naive Bayes predicted Very good, while SVM predicted Bad. The review contains positive words such as 'good' and 'better', alongside negative words such as 'mediocre', 'average', and 'bland'. The models may assign different weights to these individual words."
+    },
+    {
+      "review_id": "219cfc48d9",
+      "nb_pred": "Excellent",
+      "svm_pred": "Very good",
+      "why": "Naive Bayes predicted Excellent, while SVM predicted Very good. The review contains strongly positive individual words such as 'best', 'wonderful', 'love', and 'recommended'. The models may weight these words differently when selecting between the two classes."
+    },
+    {
+      "review_id": "7f16a692d3",
+      "nb_pred": "Very good",
+      "svm_pred": "Excellent",
+      "why": "Naive Bayes predicted Very good, while SVM predicted Excellent. The review contains positive words such as 'worth' and 'good'. The different predictions may result from differences in how the two models weight these individual words."
+    },
+    {
+      "review_id": "b88e981bac",
+      "nb_pred": "Very good",
+      "svm_pred": "Bad",
+      "why": "Naive Bayes predicted Very good, while SVM predicted Bad. The review contains negative words such as 'overpriced', 'bland', and 'tiny', as well as the positive word 'friendly'. The models may assign different weights to these individual words."
+    }
+  ],
+  "nn_scaling": {
+    "auc_scaled": null,
+    "auc_unscaled": null
+  },
+  "nn_decision": "do_not_deploy",
+  "decision": {
+    "rules_version": "V4",
+    "policy_name": "lambda_price_search",
+    "public_holdout": {
+      "n_requests": 2958,
+      "capacity": 443,
+      "budget": 8874.0,
+      "n_actions": 363,
+      "total_cost": 8870.0,
+      "est_benefit": {
+        "no_action": 0.0,
+        "top_risk_contact": 4330.76,
+        "cost_aware": 10518.73,
+        "proposed": 11038.68
+      }
+    },
+    "segments_analysis": {
+      "validation": "simulated with TRUE labels on recent_labelled.csv (3,544 labelled requests): holdout_inputs.csv carries no request_failed column, so a true-label simulation cannot be run on the public holdout. Customer history from trips.csv only, p_fail from the Member 3 stand-in model, decision_starter rules V4 unchanged. segment_table is the public-holdout part (2,958 requests, cluster -1 = customer not in segments.csv).",
+      "policy_without_segments_sim": 8873.0,
+      "policy_with_segments_sim": 9003.0,
+      "difference": 130.0,
+      "difference_std": 202.87,
+      "claim": "no_difference",
+      "explanation": "Using the segment capacity and budget quota changed the validation simulated benefit from 8,873 EGP to 9,003 EGP (+130 EGP, +1.5%) over 3544 requests; that difference is 0.64 bootstrap standard deviations, so the segment signal is not distinguishable from noise at the 2-standard-deviation rule.",
+      "segment_table": [
+        {
+          "cluster": -1,
+          "n_requests": 83,
+          "mean_est_loss": 53.25,
+          "share_actioned": 0.0
+        },
+        {
+          "cluster": 0,
+          "n_requests": 936,
+          "mean_est_loss": 118.77,
+          "share_actioned": 0.0855
+        },
+        {
+          "cluster": 1,
+          "n_requests": 872,
+          "mean_est_loss": 120.49,
+          "share_actioned": 0.0837
+        },
+        {
+          "cluster": 2,
+          "n_requests": 612,
+          "mean_est_loss": 110.65,
+          "share_actioned": 0.1977
+        },
+        {
+          "cluster": 3,
+          "n_requests": 337,
+          "mean_est_loss": 108.04,
+          "share_actioned": 0.1899
+        },
+        {
+          "cluster": 4,
+          "n_requests": 118,
+          "mean_est_loss": 108.56,
+          "share_actioned": 0.2119
+        }
+      ]
+    },
+    "calibration": {
+      "method": "isotonic",
+      "split": "chronological 50/50 split on recent_labelled.csv (1772 fit / 1772 eval)",
+      "brier_before": 0.0834,
+      "brier_after": 0.0759
+    },
+    "uncertainty": {
+      "metric": "recall_at_15",
+      "point": 0.6606,
+      "ci_low": 0.6309,
+      "ci_high": 0.6859,
+      "method": "bootstrap",
+      "n_resamples": 1000
+    },
+    "error_by_group": {
+      "group": "pickup_zone_type",
+      "miss_rate": {
+        "airport": 0.0484,
+        "downtown": 0.1935,
+        "midtown": 0.9845,
+        "new_city": 0.0406,
+        "suburb": 0.0427
+      },
+      "worst_group": "midtown"
+    }
+  }
 }
