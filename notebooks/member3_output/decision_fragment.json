@@ -1,0 +1,139 @@
+{
+ "decision": {
+  "public_holdout": {
+   "n_requests": 2958,
+   "capacity": 443,
+   "budget": 8874.0,
+   "n_actions": 359,
+   "total_cost": 8870.0,
+   "est_benefit": {
+    "no_action": 0.0,
+    "top_risk_contact": 4313.94,
+    "cost_aware": 10474.35,
+    "proposed": 10453.73
+   }
+  },
+  "segments_analysis": {
+   "validation": "simulated with TRUE labels on recent_labelled.csv (3,544 labelled requests): holdout_inputs.csv carries no request_failed column, so a true-label simulation cannot be run on the public holdout. Customer history from trips.csv only, p_fail from the Member 3 stand-in model, decision_starter rules V4 unchanged. segment_table is the public-holdout part (2,958 requests, cluster -1 = customer not in segments.csv).",
+   "policy_without_segments_sim": 8873.0,
+   "policy_with_segments_sim": 9003.0,
+   "difference": 130.0,
+   "difference_std": 202.87,
+   "claim": "no_difference",
+   "explanation": "Using the segment capacity and budget quota changed the validation simulated benefit from 8,873 EGP to 9,003 EGP (+130 EGP, +1.5%) over 3544 requests; that difference is 0.64 bootstrap standard deviations, so the segment signal is not distinguishable from noise at the 2-standard-deviation rule.",
+   "segment_table": [
+    {
+     "cluster": -1,
+     "n_requests": 83,
+     "mean_est_loss": 53.253,
+     "share_actioned": 0.0723
+    },
+    {
+     "cluster": 0,
+     "n_requests": 936,
+     "mean_est_loss": 118.771,
+     "share_actioned": 0.1442
+    },
+    {
+     "cluster": 1,
+     "n_requests": 872,
+     "mean_est_loss": 120.493,
+     "share_actioned": 0.0619
+    },
+    {
+     "cluster": 2,
+     "n_requests": 612,
+     "mean_est_loss": 110.654,
+     "share_actioned": 0.1569
+    },
+    {
+     "cluster": 3,
+     "n_requests": 337,
+     "mean_est_loss": 108.042,
+     "share_actioned": 0.1395
+    },
+    {
+     "cluster": 4,
+     "n_requests": 118,
+     "mean_est_loss": 108.559,
+     "share_actioned": 0.178
+    }
+   ]
+  }
+ },
+ "decision_detail": {
+  "p_fail_source": "member3 stand-in HGB (train=trips.csv, time-split AUC 0.9381)",
+  "standin_time_split_auc": 0.9381,
+  "validation_rows": 3544,
+  "validation_fail_rate": 0.1871,
+  "validation_auc": 0.9178,
+  "capacity": 531,
+  "budget": 10632.0,
+  "primary_segment_design": "segment capacity and budget quota",
+  "segment_designs": {
+   "capacity_quota": {
+    "policy_with_segments_sim": 9003.0,
+    "difference": 130.0,
+    "difference_std": 202.87,
+    "claim": "no_difference"
+   },
+   "probability_blend": {
+    "policy_with_segments_sim": 8162.5,
+    "difference": -710.5,
+    "difference_std": 217.46,
+    "claim": "hurts"
+   }
+  },
+  "actions_without_segments": {
+   "NO_ACTION": 3188,
+   "CONTACT_CUSTOMER": 2,
+   "REASSIGN_DRIVER": 0,
+   "OFFER_INCENTIVE": 354
+  },
+  "actions_with_segments": {
+   "NO_ACTION": 3013,
+   "CONTACT_CUSTOMER": 189,
+   "REASSIGN_DRIVER": 49,
+   "OFFER_INCENTIVE": 293
+  },
+  "cost_without_segments": 10630.0,
+  "cost_with_segments": 10470.0,
+  "bootstrap_resamples": 500,
+  "segment_blend": "p_seg = 0.5*p_model + 0.5*cluster failure rate fitted on trips.csv",
+  "train_fail_rate_by_cluster": {
+   "0": 0.188,
+   "1": 0.1164,
+   "2": 0.3335,
+   "3": 0.3614,
+   "4": 0.4086
+  },
+  "holdout": {
+   "n_requests": 2958,
+   "capacity": 443,
+   "budget": 8874.0,
+   "n_actions": 359,
+   "total_cost": 8870.0,
+   "mean_p_fail": 0.2169,
+   "actions_by_type": {
+    "NO_ACTION": 2599,
+    "CONTACT_CUSTOMER": 43,
+    "REASSIGN_DRIVER": 55,
+    "OFFER_INCENTIVE": 261
+   },
+   "est_benefit_by_baseline": {
+    "no_action": 0.0,
+    "top_risk_contact": 4313.94,
+    "cost_aware": 10474.35,
+    "proposed": 10453.73
+   },
+   "note": "stand-in p_fail and stand-in policy; re-run unchanged when Member 2 and Member 5 deliver"
+  },
+  "public_holdout_note": "STAND-IN numbers: p_fail from the Member 3 HGB model and a Member 3 policy, not Member 2's predict.py or Member 5's policy.py. est_benefit is the published formula p_fail * effectiveness * est_loss - cost summed over the plan, NOT a measured or simulated outcome.",
+  "holdout_estimated_segments_check": {
+   "note": "estimated benefit (model p, no true labels) on the public holdout for the same two arms; this is a sanity check only, the claim above uses the labelled validation data",
+   "without_segments_est_benefit": 10474.35,
+   "with_segments_est_benefit": 10453.73,
+   "difference": -20.62
+  }
+ }
+}

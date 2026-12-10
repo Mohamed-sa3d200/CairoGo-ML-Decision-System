@@ -1,0 +1,714 @@
+{
+ "segmentation": {
+  "method": "KMeans on StandardScaler-transformed customer profiles (k swept 2-10, n_init=10, seed=42); cluster numbering by size",
+  "k": 5,
+  "features": [
+   "log_requests",
+   "fail_rate",
+   "distance_mean",
+   "fare_mean",
+   "eta_mean",
+   "surge_mean",
+   "recency_days",
+   "night_share",
+   "n_distinct_zones",
+   "comfort_share",
+   "zt_downtown",
+   "zt_midtown",
+   "zt_new_city",
+   "zt_suburb",
+   "zt_airport"
+  ],
+  "scaled": true,
+  "silhouette": 0.2003,
+  "stability_ari": 0.9448,
+  "stability_method": "20 bootstrap refits of KMeans on 80% customer subsamples; ARI between the full-fit labels and each refit's labels predicted for all customers; reported value is the mean ARI"
+ },
+ "segment_interpretations": {
+  "0": "Cluster 0 is the average-failure midtown-commuter customers segment: 84% of their requests start in that zone type, their failure rate is 18.2% against 22.0% overall, with mean trip distance 9.3 km and mean fare 94 EGP over 1803 customers.",
+  "1": "Cluster 1 is the low-failure downtown-core customers segment: 84% of their requests start in that zone type, their failure rate is 10.7% against 22.0% overall, with mean pickup ETA 11.6 min and mean surge multiplier 1.35 over 1602 customers.",
+  "2": "Cluster 2 is the high-failure new-city customers segment: 79% of their requests start in that zone type, their failure rate is 33.2% against 22.0% overall, with mean pickup ETA 6.8 min and mean trip distance 13.5 km over 1173 customers.",
+  "3": "Cluster 3 is the high-failure suburban customers segment: 77% of their requests start in that zone type, their failure rate is 35.7% against 22.0% overall, with mean pickup ETA 6.3 min and mean trip distance 15.2 km over 601 customers.",
+  "4": "Cluster 4 is the high-failure airport customers segment: 75% of their requests start in that zone type, their failure rate is 40.2% against 22.0% overall, with mean trip distance 19.0 km and mean pickup ETA 6.5 min over 197 customers."
+ },
+ "segmentation_sweep": [
+  {
+   "k": 2,
+   "silhouette": 0.16010102897309453,
+   "min_share": 0.4099702380952381,
+   "max_share": 0.5900297619047619,
+   "size_ok": true
+  },
+  {
+   "k": 3,
+   "silhouette": 0.1457348045826398,
+   "min_share": 0.2966889880952381,
+   "max_share": 0.36941964285714285,
+   "size_ok": true
+  },
+  {
+   "k": 4,
+   "silhouette": 0.1753028262820166,
+   "min_share": 0.15029761904761904,
+   "max_share": 0.3346354166666667,
+   "size_ok": true
+  },
+  {
+   "k": 5,
+   "silhouette": 0.20029460423478637,
+   "min_share": 0.03664434523809524,
+   "max_share": 0.33556547619047616,
+   "size_ok": true
+  },
+  {
+   "k": 6,
+   "silhouette": 0.17986274982022757,
+   "min_share": 0.036458333333333336,
+   "max_share": 0.24813988095238096,
+   "size_ok": true
+  },
+  {
+   "k": 7,
+   "silhouette": 0.1838411573875291,
+   "min_share": 0.035900297619047616,
+   "max_share": 0.23381696428571427,
+   "size_ok": true
+  },
+  {
+   "k": 8,
+   "silhouette": 0.18464837671806011,
+   "min_share": 0.03478422619047619,
+   "max_share": 0.20479910714285715,
+   "size_ok": true
+  },
+  {
+   "k": 9,
+   "silhouette": 0.18168482278508186,
+   "min_share": 0.034970238095238096,
+   "max_share": 0.17745535714285715,
+   "size_ok": true
+  },
+  {
+   "k": 10,
+   "silhouette": 0.17699302377572185,
+   "min_share": 0.03478422619047619,
+   "max_share": 0.17094494047619047,
+   "size_ok": true
+  }
+ ],
+ "segmentation_stability": {
+  "2": {
+   "ari_mean": 0.9682197886578792,
+   "ari_std": 0.02133117850268211
+  },
+  "3": {
+   "ari_mean": 0.9914872871626933,
+   "ari_std": 0.0033305791303956363
+  },
+  "4": {
+   "ari_mean": 0.9299258155433309,
+   "ari_std": 0.10604691957512269
+  },
+  "5": {
+   "ari_mean": 0.9448185173129205,
+   "ari_std": 0.11533821502654745
+  },
+  "6": {
+   "ari_mean": 0.9805534847785873,
+   "ari_std": 0.009359189263722516
+  },
+  "7": {
+   "ari_mean": 0.9741240975099924,
+   "ari_std": 0.008558204143727387
+  },
+  "8": {
+   "ari_mean": 0.9533601023961925,
+   "ari_std": 0.06138763822528215
+  },
+  "9": {
+   "ari_mean": 0.9630139008447172,
+   "ari_std": 0.012421885978371757
+  },
+  "10": {
+   "ari_mean": 0.7639386354416885,
+   "ari_std": 0.09871982870577703
+  }
+ },
+ "cluster_profile": {
+  "0": {
+   "n_customers": 1803.0,
+   "share": 0.3354,
+   "log_requests": 1.6263,
+   "fail_rate": 0.1817,
+   "distance_mean": 9.2699,
+   "fare_mean": 94.1753,
+   "eta_mean": 9.1744,
+   "surge_mean": 1.2358,
+   "recency_days": 27.8466,
+   "night_share": 0.155,
+   "n_distinct_zones": 2.2651,
+   "comfort_share": 0.3545,
+   "zt_downtown": 0.0798,
+   "zt_midtown": 0.8414,
+   "zt_new_city": 0.0462,
+   "zt_suburb": 0.0263,
+   "zt_airport": 0.0064,
+   "n_requests": 5.2945
+  },
+  "1": {
+   "n_customers": 1602.0,
+   "share": 0.298,
+   "log_requests": 1.5954,
+   "fail_rate": 0.107,
+   "distance_mean": 8.5821,
+   "fare_mean": 105.7134,
+   "eta_mean": 11.5932,
+   "surge_mean": 1.3548,
+   "recency_days": 28.7842,
+   "night_share": 0.1222,
+   "n_distinct_zones": 2.2085,
+   "comfort_share": 0.3499,
+   "zt_downtown": 0.8445,
+   "zt_midtown": 0.0785,
+   "zt_new_city": 0.0452,
+   "zt_suburb": 0.0235,
+   "zt_airport": 0.0084,
+   "n_requests": 4.9938
+  },
+  "2": {
+   "n_customers": 1173.0,
+   "share": 0.2182,
+   "log_requests": 1.6478,
+   "fail_rate": 0.3322,
+   "distance_mean": 13.4868,
+   "fare_mean": 105.4831,
+   "eta_mean": 6.8246,
+   "surge_mean": 1.1411,
+   "recency_days": 28.5941,
+   "night_share": 0.1491,
+   "n_distinct_zones": 2.341,
+   "comfort_share": 0.3221,
+   "zt_downtown": 0.0892,
+   "zt_midtown": 0.0862,
+   "zt_new_city": 0.7938,
+   "zt_suburb": 0.024,
+   "zt_airport": 0.0068,
+   "n_requests": 5.4808
+  },
+  "3": {
+   "n_customers": 601.0,
+   "share": 0.1118,
+   "log_requests": 1.6479,
+   "fail_rate": 0.357,
+   "distance_mean": 15.2063,
+   "fare_mean": 114.8848,
+   "eta_mean": 6.275,
+   "surge_mean": 1.1284,
+   "recency_days": 30.108,
+   "night_share": 0.1341,
+   "n_distinct_zones": 2.3211,
+   "comfort_share": 0.3608,
+   "zt_downtown": 0.0832,
+   "zt_midtown": 0.0837,
+   "zt_new_city": 0.0538,
+   "zt_suburb": 0.7715,
+   "zt_airport": 0.0077,
+   "n_requests": 5.3544
+  },
+  "4": {
+   "n_customers": 197.0,
+   "share": 0.0366,
+   "log_requests": 1.6545,
+   "fail_rate": 0.4019,
+   "distance_mean": 18.9863,
+   "fare_mean": 135.8599,
+   "eta_mean": 6.4849,
+   "surge_mean": 1.1359,
+   "recency_days": 27.7044,
+   "night_share": 0.1143,
+   "n_distinct_zones": 2.3046,
+   "comfort_share": 0.3128,
+   "zt_downtown": 0.073,
+   "zt_midtown": 0.0863,
+   "zt_new_city": 0.0622,
+   "zt_suburb": 0.0258,
+   "zt_airport": 0.7526,
+   "n_requests": 5.4162
+  }
+ },
+ "segmentation_feature_set_note": "15 usage/geography features. Adding 8 trip-level descriptor columns (rating, weather, channel, support, tenure, loyalty, card share, weekend share) lowers the k=5 silhouette to 0.126, which is why they are excluded from the distance metric.",
+ "n_customers": 5376,
+ "cluster_sizes": {
+  "0": 1803,
+  "1": 1602,
+  "2": 1173,
+  "3": 601,
+  "4": 197
+ },
+ "local_k": {
+  "k_selected_on": "train_only",
+  "n_resamples": 6,
+  "delta_cost_mean": -0.003161,
+  "delta_cost_std": 0.014622,
+  "claim": "no difference",
+  "mean_k_by_zone_type": {
+   "airport": 7.664,
+   "downtown": 5.813,
+   "midtown": 13.798,
+   "new_city": 8.414,
+   "suburb": 7.969
+  },
+  "failure_case_trip_ids": [
+   128169,
+   127243,
+   124765
+  ],
+  "failure_reasons": [
+   "Trip 128169 failed (driver_rejected) on a 6.8 km midtown request with ETA 11.5 min, yet its three nearest training neighbours carried consensus 0.00 to 0.00, so Local-k scored it 0.00 and missed the failure.",
+   "Trip 127243 completed on a 36.4 km airport request with ETA 5.6 min, yet its three nearest training neighbours carried consensus 1.00 to 1.00, so Local-k scored it 1.00 and raised a false alarm.",
+   "Trip 124765 failed (driver_rejected) on a 18.6 km downtown request with ETA 7.2 min, yet its three nearest training neighbours carried consensus 0.00 to 0.00, so Local-k scored it 0.00 and missed the failure."
+  ]
+ },
+ "local_k_detail": {
+  "grid": [
+   3,
+   5,
+   7,
+   9,
+   12,
+   15,
+   20
+  ],
+  "M_neighbourhood": 21,
+  "r_prediction": 3,
+  "cost_definition": "(4*FN + FP)/n at threshold 0.2",
+  "threshold": 0.2,
+  "claim_rule": "improves if mean delta < -2 std, worse if mean delta > +2 std, otherwise no difference",
+  "zone_table_train_rows": 24728,
+  "zone_table_source": "k_i fitted on the largest forward-in-time training window (resample 5)",
+  "zone_type_counts": {
+   "airport": 910,
+   "downtown": 7294,
+   "midtown": 8325,
+   "new_city": 5376,
+   "suburb": 2823
+  },
+  "resamples": [
+   {
+    "resample": 0,
+    "train_rows": 7066,
+    "test_rows": 3533,
+    "train_end": "2026-06-02 00:40:10",
+    "test_start": "2026-06-02 00:51:30",
+    "test_end": "2026-06-17 14:15:05",
+    "test_fail_rate": 0.23775827908293234,
+    "best_fixed_k": 3,
+    "loo_cost_by_k": {
+     "3": 0.47721483158788564,
+     "5": 0.4939145202377583,
+     "7": 0.48429097084630623,
+     "9": 0.48655533540900087,
+     "12": 0.47863005943956977,
+     "15": 0.4926408151712426,
+     "20": 0.5045287291253892
+    },
+    "cost_local_k": 0.4950467025191056,
+    "cost_fixed_k": 0.48627228983866405,
+    "delta_cost": 0.008774412680441546,
+    "mean_k_i": 9.928955561845457,
+    "median_k_i": 7.0,
+    "k_i_hist": {
+     "3": 2216,
+     "5": 781,
+     "7": 552,
+     "9": 544,
+     "12": 650,
+     "15": 683,
+     "20": 1640
+    },
+    "test_auc_local_k": 0.7828355701731119
+   },
+   {
+    "resample": 1,
+    "train_rows": 10599,
+    "test_rows": 3533,
+    "train_end": "2026-06-17 14:15:05",
+    "test_start": "2026-06-17 14:16:31",
+    "test_end": "2026-07-02 17:56:04",
+    "test_fail_rate": 0.22360600056609115,
+    "best_fixed_k": 3,
+    "loo_cost_by_k": {
+     "3": 0.44947636569487687,
+     "5": 0.46768563071987923,
+     "7": 0.4518350787810171,
+     "9": 0.4646664779696198,
+     "12": 0.45749599018775355,
+     "15": 0.4720256627983772,
+     "20": 0.47495046702519106
+    },
+    "cost_local_k": 0.436456269459383,
+    "cost_fixed_k": 0.4579677328049816,
+    "delta_cost": -0.021511463345598614,
+    "mean_k_i": 9.551750165109915,
+    "median_k_i": 7.0,
+    "k_i_hist": {
+     "3": 3634,
+     "5": 1143,
+     "7": 825,
+     "9": 788,
+     "12": 945,
+     "15": 973,
+     "20": 2291
+    },
+    "test_auc_local_k": 0.8232252869213693
+   },
+   {
+    "resample": 2,
+    "train_rows": 14132,
+    "test_rows": 3532,
+    "train_end": "2026-07-02 17:56:04",
+    "test_start": "2026-07-02 18:00:57",
+    "test_end": "2026-07-17 17:28:27",
+    "test_fail_rate": 0.22565118912797283,
+    "best_fixed_k": 7,
+    "loo_cost_by_k": {
+     "3": 0.44211718086611945,
+     "5": 0.4531559581092556,
+     "7": 0.43185677894140956,
+     "9": 0.44105575997735635,
+     "12": 0.4387913954146618,
+     "15": 0.4498301726577979,
+     "20": 0.44940560430229265
+    },
+    "cost_local_k": 0.47083805209513024,
+    "cost_fixed_k": 0.48952434881087203,
+    "delta_cost": -0.01868629671574179,
+    "mean_k_i": 9.46921879422587,
+    "median_k_i": 7.0,
+    "k_i_hist": {
+     "3": 4906,
+     "5": 1444,
+     "7": 1220,
+     "9": 1112,
+     "12": 1189,
+     "15": 1231,
+     "20": 3030
+    },
+    "test_auc_local_k": 0.7964875137340897
+   },
+   {
+    "resample": 3,
+    "train_rows": 17664,
+    "test_rows": 3532,
+    "train_end": "2026-07-17 17:28:27",
+    "test_start": "2026-07-17 17:28:31",
+    "test_end": "2026-08-01 13:13:24",
+    "test_fail_rate": 0.22366930917327293,
+    "best_fixed_k": 7,
+    "loo_cost_by_k": {
+     "3": 0.435745018115942,
+     "5": 0.45278532608695654,
+     "7": 0.43348052536231885,
+     "9": 0.4381227355072464,
+     "12": 0.43478260869565216,
+     "15": 0.4427649456521739,
+     "20": 0.45108695652173914
+    },
+    "cost_local_k": 0.45498301245753114,
+    "cost_fixed_k": 0.4614949037372593,
+    "delta_cost": -0.006511891279728177,
+    "mean_k_i": 9.422214673913043,
+    "median_k_i": 7.0,
+    "k_i_hist": {
+     "3": 6351,
+     "5": 1789,
+     "7": 1402,
+     "9": 1347,
+     "12": 1432,
+     "15": 1509,
+     "20": 3834
+    },
+    "test_auc_local_k": 0.8045954168167004
+   },
+   {
+    "resample": 4,
+    "train_rows": 21196,
+    "test_rows": 3532,
+    "train_end": "2026-08-01 13:13:24",
+    "test_start": "2026-08-01 13:21:38",
+    "test_end": "2026-08-15 21:11:46",
+    "test_fail_rate": 0.22140430351075877,
+    "best_fixed_k": 12,
+    "loo_cost_by_k": {
+     "3": 0.43593130779392336,
+     "5": 0.4486223815814305,
+     "7": 0.4289488582751462,
+     "9": 0.4372051330439706,
+     "12": 0.42696735233062844,
+     "15": 0.4389979241366296,
+     "20": 0.44168711077561806
+    },
+    "cost_local_k": 0.464326160815402,
+    "cost_fixed_k": 0.45781426953567383,
+    "delta_cost": 0.006511891279728177,
+    "mean_k_i": 9.354453670503869,
+    "median_k_i": 7.0,
+    "k_i_hist": {
+     "3": 7676,
+     "5": 2124,
+     "7": 1778,
+     "9": 1539,
+     "12": 1746,
+     "15": 1856,
+     "20": 4477
+    },
+    "test_auc_local_k": 0.8064208323645664
+   },
+   {
+    "resample": 5,
+    "train_rows": 24728,
+    "test_rows": 3532,
+    "train_end": "2026-08-15 21:11:46",
+    "test_start": "2026-08-15 21:20:04",
+    "test_end": "2026-08-29 23:38:52",
+    "test_fail_rate": 0.23471121177802945,
+    "best_fixed_k": 12,
+    "loo_cost_by_k": {
+     "3": 0.425913943707538,
+     "5": 0.4401892591394371,
+     "7": 0.42417502426399223,
+     "9": 0.4307667421546425,
+     "12": 0.42053542542866384,
+     "15": 0.4327078615334843,
+     "20": 0.439582659333549
+    },
+    "cost_local_k": 0.45385050962627405,
+    "cost_fixed_k": 0.4413929784824462,
+    "delta_cost": 0.01245753114382786,
+    "mean_k_i": 9.380944678097704,
+    "median_k_i": 7.0,
+    "k_i_hist": {
+     "3": 9019,
+     "5": 2433,
+     "7": 2044,
+     "9": 1796,
+     "12": 1944,
+     "15": 2178,
+     "20": 5314
+    },
+    "test_auc_local_k": 0.8168567561307701,
+    "mean_k_by_zone_type": {
+     "airport": 7.663736263736264,
+     "downtown": 5.813134082807787,
+     "midtown": 13.797717717717719,
+     "new_city": 8.414248511904763,
+     "suburb": 7.968827488487425
+    },
+    "n_by_zone_type": {
+     "airport": 910,
+     "downtown": 7294,
+     "midtown": 8325,
+     "new_city": 5376,
+     "suburb": 2823
+    },
+    "failure_cases": [
+     {
+      "neighbour_consensus": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "trip_id": 128169,
+      "request_failed": 1,
+      "local_k_p_fail": 0.0,
+      "distance_km": 6.81,
+      "surge_multiplier": 1.7,
+      "eta_estimate_min": 11.5,
+      "pickup_zone": "Heliopolis",
+      "pickup_zone_type": "midtown",
+      "weather": "clear",
+      "service_level": "economy",
+      "cancel_reason": "driver_rejected",
+      "actual_trip_time_min": null
+     },
+     {
+      "neighbour_consensus": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "trip_id": 127243,
+      "request_failed": 0,
+      "local_k_p_fail": 1.0,
+      "distance_km": 36.4,
+      "surge_multiplier": 1.2,
+      "eta_estimate_min": 5.6,
+      "pickup_zone": "Cairo Airport",
+      "pickup_zone_type": "airport",
+      "weather": "clear",
+      "service_level": "economy",
+      "cancel_reason": null,
+      "actual_trip_time_min": 30.2
+     },
+     {
+      "neighbour_consensus": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "trip_id": 124765,
+      "request_failed": 1,
+      "local_k_p_fail": 0.0,
+      "distance_km": 18.56,
+      "surge_multiplier": 1.0,
+      "eta_estimate_min": 7.2,
+      "pickup_zone": "Garden City",
+      "pickup_zone_type": "downtown",
+      "weather": "clear",
+      "service_level": "comfort",
+      "cancel_reason": "driver_rejected",
+      "actual_trip_time_min": null
+     }
+    ],
+    "train_rows_zone_table": 24728
+   }
+  ]
+ },
+ "decision": {
+  "public_holdout": {
+   "n_requests": 2958,
+   "capacity": 443,
+   "budget": 8874.0,
+   "n_actions": 359,
+   "total_cost": 8870.0,
+   "est_benefit": {
+    "no_action": 0.0,
+    "top_risk_contact": 4313.94,
+    "cost_aware": 10474.35,
+    "proposed": 10453.73
+   }
+  },
+  "segments_analysis": {
+   "validation": "simulated with TRUE labels on recent_labelled.csv (3,544 labelled requests): holdout_inputs.csv carries no request_failed column, so a true-label simulation cannot be run on the public holdout. Customer history from trips.csv only, p_fail from the Member 3 stand-in model, decision_starter rules V4 unchanged. segment_table is the public-holdout part (2,958 requests, cluster -1 = customer not in segments.csv).",
+   "policy_without_segments_sim": 8873.0,
+   "policy_with_segments_sim": 9003.0,
+   "difference": 130.0,
+   "difference_std": 202.87,
+   "claim": "no_difference",
+   "explanation": "Using the segment capacity and budget quota changed the validation simulated benefit from 8,873 EGP to 9,003 EGP (+130 EGP, +1.5%) over 3544 requests; that difference is 0.64 bootstrap standard deviations, so the segment signal is not distinguishable from noise at the 2-standard-deviation rule.",
+   "segment_table": [
+    {
+     "cluster": -1,
+     "n_requests": 83,
+     "mean_est_loss": 53.253,
+     "share_actioned": 0.0723
+    },
+    {
+     "cluster": 0,
+     "n_requests": 936,
+     "mean_est_loss": 118.771,
+     "share_actioned": 0.1442
+    },
+    {
+     "cluster": 1,
+     "n_requests": 872,
+     "mean_est_loss": 120.493,
+     "share_actioned": 0.0619
+    },
+    {
+     "cluster": 2,
+     "n_requests": 612,
+     "mean_est_loss": 110.654,
+     "share_actioned": 0.1569
+    },
+    {
+     "cluster": 3,
+     "n_requests": 337,
+     "mean_est_loss": 108.042,
+     "share_actioned": 0.1395
+    },
+    {
+     "cluster": 4,
+     "n_requests": 118,
+     "mean_est_loss": 108.559,
+     "share_actioned": 0.178
+    }
+   ]
+  }
+ },
+ "decision_detail": {
+  "p_fail_source": "member3 stand-in HGB (train=trips.csv, time-split AUC 0.9381)",
+  "standin_time_split_auc": 0.9381,
+  "validation_rows": 3544,
+  "validation_fail_rate": 0.1871,
+  "validation_auc": 0.9178,
+  "capacity": 531,
+  "budget": 10632.0,
+  "primary_segment_design": "segment capacity and budget quota",
+  "segment_designs": {
+   "capacity_quota": {
+    "policy_with_segments_sim": 9003.0,
+    "difference": 130.0,
+    "difference_std": 202.87,
+    "claim": "no_difference"
+   },
+   "probability_blend": {
+    "policy_with_segments_sim": 8162.5,
+    "difference": -710.5,
+    "difference_std": 217.46,
+    "claim": "hurts"
+   }
+  },
+  "actions_without_segments": {
+   "NO_ACTION": 3188,
+   "CONTACT_CUSTOMER": 2,
+   "REASSIGN_DRIVER": 0,
+   "OFFER_INCENTIVE": 354
+  },
+  "actions_with_segments": {
+   "NO_ACTION": 3013,
+   "CONTACT_CUSTOMER": 189,
+   "REASSIGN_DRIVER": 49,
+   "OFFER_INCENTIVE": 293
+  },
+  "cost_without_segments": 10630.0,
+  "cost_with_segments": 10470.0,
+  "bootstrap_resamples": 500,
+  "segment_blend": "p_seg = 0.5*p_model + 0.5*cluster failure rate fitted on trips.csv",
+  "train_fail_rate_by_cluster": {
+   "0": 0.188,
+   "1": 0.1164,
+   "2": 0.3335,
+   "3": 0.3614,
+   "4": 0.4086
+  },
+  "holdout": {
+   "n_requests": 2958,
+   "capacity": 443,
+   "budget": 8874.0,
+   "n_actions": 359,
+   "total_cost": 8870.0,
+   "mean_p_fail": 0.2169,
+   "actions_by_type": {
+    "NO_ACTION": 2599,
+    "CONTACT_CUSTOMER": 43,
+    "REASSIGN_DRIVER": 55,
+    "OFFER_INCENTIVE": 261
+   },
+   "est_benefit_by_baseline": {
+    "no_action": 0.0,
+    "top_risk_contact": 4313.94,
+    "cost_aware": 10474.35,
+    "proposed": 10453.73
+   },
+   "note": "stand-in p_fail and stand-in policy; re-run unchanged when Member 2 and Member 5 deliver"
+  },
+  "public_holdout_note": "STAND-IN numbers: p_fail from the Member 3 HGB model and a Member 3 policy, not Member 2's predict.py or Member 5's policy.py. est_benefit is the published formula p_fail * effectiveness * est_loss - cost summed over the plan, NOT a measured or simulated outcome.",
+  "holdout_estimated_segments_check": {
+   "note": "estimated benefit (model p, no true labels) on the public holdout for the same two arms; this is a sanity check only, the claim above uses the labelled validation data",
+   "without_segments_est_benefit": 10474.35,
+   "with_segments_est_benefit": 10453.73,
+   "difference": -20.62
+  }
+ }
+}

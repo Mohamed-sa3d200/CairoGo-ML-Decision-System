@@ -1,0 +1,108 @@
+{
+ "resample": 5,
+ "train_rows": 24728,
+ "test_rows": 3532,
+ "train_end": "2026-08-15 21:11:46",
+ "test_start": "2026-08-15 21:20:04",
+ "test_end": "2026-08-29 23:38:52",
+ "test_fail_rate": 0.23471121177802945,
+ "best_fixed_k": 12,
+ "loo_cost_by_k": {
+  "3": 0.425913943707538,
+  "5": 0.4401892591394371,
+  "7": 0.42417502426399223,
+  "9": 0.4307667421546425,
+  "12": 0.42053542542866384,
+  "15": 0.4327078615334843,
+  "20": 0.439582659333549
+ },
+ "cost_local_k": 0.45385050962627405,
+ "cost_fixed_k": 0.4413929784824462,
+ "delta_cost": 0.01245753114382786,
+ "mean_k_i": 9.380944678097704,
+ "median_k_i": 7.0,
+ "k_i_hist": {
+  "3": 9019,
+  "5": 2433,
+  "7": 2044,
+  "9": 1796,
+  "12": 1944,
+  "15": 2178,
+  "20": 5314
+ },
+ "test_auc_local_k": 0.8168567561307701,
+ "mean_k_by_zone_type": {
+  "airport": 7.663736263736264,
+  "downtown": 5.813134082807787,
+  "midtown": 13.797717717717719,
+  "new_city": 8.414248511904763,
+  "suburb": 7.968827488487425
+ },
+ "n_by_zone_type": {
+  "airport": 910,
+  "downtown": 7294,
+  "midtown": 8325,
+  "new_city": 5376,
+  "suburb": 2823
+ },
+ "failure_cases": [
+  {
+   "neighbour_consensus": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "trip_id": 128169,
+   "request_failed": 1,
+   "local_k_p_fail": 0.0,
+   "distance_km": 6.81,
+   "surge_multiplier": 1.7,
+   "eta_estimate_min": 11.5,
+   "pickup_zone": "Heliopolis",
+   "pickup_zone_type": "midtown",
+   "weather": "clear",
+   "service_level": "economy",
+   "cancel_reason": "driver_rejected",
+   "actual_trip_time_min": null
+  },
+  {
+   "neighbour_consensus": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "trip_id": 127243,
+   "request_failed": 0,
+   "local_k_p_fail": 1.0,
+   "distance_km": 36.4,
+   "surge_multiplier": 1.2,
+   "eta_estimate_min": 5.6,
+   "pickup_zone": "Cairo Airport",
+   "pickup_zone_type": "airport",
+   "weather": "clear",
+   "service_level": "economy",
+   "cancel_reason": null,
+   "actual_trip_time_min": 30.2
+  },
+  {
+   "neighbour_consensus": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "trip_id": 124765,
+   "request_failed": 1,
+   "local_k_p_fail": 0.0,
+   "distance_km": 18.56,
+   "surge_multiplier": 1.0,
+   "eta_estimate_min": 7.2,
+   "pickup_zone": "Garden City",
+   "pickup_zone_type": "downtown",
+   "weather": "clear",
+   "service_level": "comfort",
+   "cancel_reason": "driver_rejected",
+   "actual_trip_time_min": null
+  }
+ ],
+ "train_rows_zone_table": 24728
+}

@@ -1,0 +1,248 @@
+{
+ "segmentation": {
+  "method": "KMeans on StandardScaler-transformed customer profiles (k swept 2-10, n_init=10, seed=42); cluster numbering by size",
+  "k": 5,
+  "features": [
+   "log_requests",
+   "fail_rate",
+   "distance_mean",
+   "fare_mean",
+   "eta_mean",
+   "surge_mean",
+   "recency_days",
+   "night_share",
+   "n_distinct_zones",
+   "comfort_share",
+   "zt_downtown",
+   "zt_midtown",
+   "zt_new_city",
+   "zt_suburb",
+   "zt_airport"
+  ],
+  "scaled": true,
+  "silhouette": 0.2003,
+  "stability_ari": 0.9448,
+  "stability_method": "20 bootstrap refits of KMeans on 80% customer subsamples; ARI between the full-fit labels and each refit's labels predicted for all customers; reported value is the mean ARI"
+ },
+ "segment_interpretations": {
+  "0": "Cluster 0 is the average-failure midtown-commuter customers segment: 84% of their requests start in that zone type, their failure rate is 18.2% against 22.0% overall, with mean trip distance 9.3 km and mean fare 94 EGP over 1803 customers.",
+  "1": "Cluster 1 is the low-failure downtown-core customers segment: 84% of their requests start in that zone type, their failure rate is 10.7% against 22.0% overall, with mean pickup ETA 11.6 min and mean surge multiplier 1.35 over 1602 customers.",
+  "2": "Cluster 2 is the high-failure new-city customers segment: 79% of their requests start in that zone type, their failure rate is 33.2% against 22.0% overall, with mean pickup ETA 6.8 min and mean trip distance 13.5 km over 1173 customers.",
+  "3": "Cluster 3 is the high-failure suburban customers segment: 77% of their requests start in that zone type, their failure rate is 35.7% against 22.0% overall, with mean pickup ETA 6.3 min and mean trip distance 15.2 km over 601 customers.",
+  "4": "Cluster 4 is the high-failure airport customers segment: 75% of their requests start in that zone type, their failure rate is 40.2% against 22.0% overall, with mean trip distance 19.0 km and mean pickup ETA 6.5 min over 197 customers."
+ },
+ "segmentation_sweep": [
+  {
+   "k": 2,
+   "silhouette": 0.16010102897309453,
+   "min_share": 0.4099702380952381,
+   "max_share": 0.5900297619047619,
+   "size_ok": true
+  },
+  {
+   "k": 3,
+   "silhouette": 0.1457348045826398,
+   "min_share": 0.2966889880952381,
+   "max_share": 0.36941964285714285,
+   "size_ok": true
+  },
+  {
+   "k": 4,
+   "silhouette": 0.1753028262820166,
+   "min_share": 0.15029761904761904,
+   "max_share": 0.3346354166666667,
+   "size_ok": true
+  },
+  {
+   "k": 5,
+   "silhouette": 0.20029460423478637,
+   "min_share": 0.03664434523809524,
+   "max_share": 0.33556547619047616,
+   "size_ok": true
+  },
+  {
+   "k": 6,
+   "silhouette": 0.17986274982022757,
+   "min_share": 0.036458333333333336,
+   "max_share": 0.24813988095238096,
+   "size_ok": true
+  },
+  {
+   "k": 7,
+   "silhouette": 0.1838411573875291,
+   "min_share": 0.035900297619047616,
+   "max_share": 0.23381696428571427,
+   "size_ok": true
+  },
+  {
+   "k": 8,
+   "silhouette": 0.18464837671806011,
+   "min_share": 0.03478422619047619,
+   "max_share": 0.20479910714285715,
+   "size_ok": true
+  },
+  {
+   "k": 9,
+   "silhouette": 0.18168482278508186,
+   "min_share": 0.034970238095238096,
+   "max_share": 0.17745535714285715,
+   "size_ok": true
+  },
+  {
+   "k": 10,
+   "silhouette": 0.17699302377572185,
+   "min_share": 0.03478422619047619,
+   "max_share": 0.17094494047619047,
+   "size_ok": true
+  }
+ ],
+ "segmentation_stability": {
+  "2": {
+   "ari_mean": 0.9682197886578792,
+   "ari_std": 0.02133117850268211
+  },
+  "3": {
+   "ari_mean": 0.9914872871626933,
+   "ari_std": 0.0033305791303956363
+  },
+  "4": {
+   "ari_mean": 0.9299258155433309,
+   "ari_std": 0.10604691957512269
+  },
+  "5": {
+   "ari_mean": 0.9448185173129205,
+   "ari_std": 0.11533821502654745
+  },
+  "6": {
+   "ari_mean": 0.9805534847785873,
+   "ari_std": 0.009359189263722516
+  },
+  "7": {
+   "ari_mean": 0.9741240975099924,
+   "ari_std": 0.008558204143727387
+  },
+  "8": {
+   "ari_mean": 0.9533601023961925,
+   "ari_std": 0.06138763822528215
+  },
+  "9": {
+   "ari_mean": 0.9630139008447172,
+   "ari_std": 0.012421885978371757
+  },
+  "10": {
+   "ari_mean": 0.7639386354416885,
+   "ari_std": 0.09871982870577703
+  }
+ },
+ "cluster_profile": {
+  "0": {
+   "n_customers": 1803.0,
+   "share": 0.3354,
+   "log_requests": 1.6263,
+   "fail_rate": 0.1817,
+   "distance_mean": 9.2699,
+   "fare_mean": 94.1753,
+   "eta_mean": 9.1744,
+   "surge_mean": 1.2358,
+   "recency_days": 27.8466,
+   "night_share": 0.155,
+   "n_distinct_zones": 2.2651,
+   "comfort_share": 0.3545,
+   "zt_downtown": 0.0798,
+   "zt_midtown": 0.8414,
+   "zt_new_city": 0.0462,
+   "zt_suburb": 0.0263,
+   "zt_airport": 0.0064,
+   "n_requests": 5.2945
+  },
+  "1": {
+   "n_customers": 1602.0,
+   "share": 0.298,
+   "log_requests": 1.5954,
+   "fail_rate": 0.107,
+   "distance_mean": 8.5821,
+   "fare_mean": 105.7134,
+   "eta_mean": 11.5932,
+   "surge_mean": 1.3548,
+   "recency_days": 28.7842,
+   "night_share": 0.1222,
+   "n_distinct_zones": 2.2085,
+   "comfort_share": 0.3499,
+   "zt_downtown": 0.8445,
+   "zt_midtown": 0.0785,
+   "zt_new_city": 0.0452,
+   "zt_suburb": 0.0235,
+   "zt_airport": 0.0084,
+   "n_requests": 4.9938
+  },
+  "2": {
+   "n_customers": 1173.0,
+   "share": 0.2182,
+   "log_requests": 1.6478,
+   "fail_rate": 0.3322,
+   "distance_mean": 13.4868,
+   "fare_mean": 105.4831,
+   "eta_mean": 6.8246,
+   "surge_mean": 1.1411,
+   "recency_days": 28.5941,
+   "night_share": 0.1491,
+   "n_distinct_zones": 2.341,
+   "comfort_share": 0.3221,
+   "zt_downtown": 0.0892,
+   "zt_midtown": 0.0862,
+   "zt_new_city": 0.7938,
+   "zt_suburb": 0.024,
+   "zt_airport": 0.0068,
+   "n_requests": 5.4808
+  },
+  "3": {
+   "n_customers": 601.0,
+   "share": 0.1118,
+   "log_requests": 1.6479,
+   "fail_rate": 0.357,
+   "distance_mean": 15.2063,
+   "fare_mean": 114.8848,
+   "eta_mean": 6.275,
+   "surge_mean": 1.1284,
+   "recency_days": 30.108,
+   "night_share": 0.1341,
+   "n_distinct_zones": 2.3211,
+   "comfort_share": 0.3608,
+   "zt_downtown": 0.0832,
+   "zt_midtown": 0.0837,
+   "zt_new_city": 0.0538,
+   "zt_suburb": 0.7715,
+   "zt_airport": 0.0077,
+   "n_requests": 5.3544
+  },
+  "4": {
+   "n_customers": 197.0,
+   "share": 0.0366,
+   "log_requests": 1.6545,
+   "fail_rate": 0.4019,
+   "distance_mean": 18.9863,
+   "fare_mean": 135.8599,
+   "eta_mean": 6.4849,
+   "surge_mean": 1.1359,
+   "recency_days": 27.7044,
+   "night_share": 0.1143,
+   "n_distinct_zones": 2.3046,
+   "comfort_share": 0.3128,
+   "zt_downtown": 0.073,
+   "zt_midtown": 0.0863,
+   "zt_new_city": 0.0622,
+   "zt_suburb": 0.0258,
+   "zt_airport": 0.7526,
+   "n_requests": 5.4162
+  }
+ },
+ "segmentation_feature_set_note": "15 usage/geography features. Adding 8 trip-level descriptor columns (rating, weather, channel, support, tenure, loyalty, card share, weekend share) lowers the k=5 silhouette to 0.126, which is why they are excluded from the distance metric.",
+ "n_customers": 5376,
+ "cluster_sizes": {
+  "0": 1803,
+  "1": 1602,
+  "2": 1173,
+  "3": 601,
+  "4": 197
+ }
+}
