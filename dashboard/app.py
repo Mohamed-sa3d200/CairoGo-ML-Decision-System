@@ -45,7 +45,7 @@ with right:
     st.subheader("Model comparison (time-based validation)")
     v = res.get("validation", {})
     rows = [{"model": k, "AUC": m.get("auc"), "recall@15%": m.get("recall_at_15")}
-            for k, m in v.items() if isinstance(m, dict) and "auc" in m]
+            for k, m in v.items() if isinstance(m, dict) and m.get("auc") is not None]
     if rows:
         st.dataframe(pd.DataFrame(rows), hide_index=True)
     else:  # fallback: numbers printed by notebooks/member2_model.ipynb (oldest 80% train, newest 20% validation)

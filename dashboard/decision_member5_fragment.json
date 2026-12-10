@@ -6,13 +6,13 @@
    "n_requests": 2958,
    "capacity": 443,
    "budget": 8874.0,
-   "n_actions": 363,
+   "n_actions": 354,
    "total_cost": 8870.0,
    "est_benefit": {
     "no_action": 0.0,
-    "top_risk_contact": 4330.76,
-    "cost_aware": 10518.73,
-    "proposed": 11038.68
+    "top_risk_contact": 4355.64,
+    "cost_aware": 10583.51,
+    "proposed": 11058.07
    }
   },
   "segments_analysis": {
@@ -27,25 +27,25 @@
      "cluster": 0,
      "n_requests": 936,
      "mean_est_loss": 118.77,
-     "share_actioned": 0.0855
+     "share_actioned": 0.0833
     },
     {
      "cluster": 1,
      "n_requests": 872,
      "mean_est_loss": 120.49,
-     "share_actioned": 0.0837
+     "share_actioned": 0.0757
     },
     {
      "cluster": 2,
      "n_requests": 612,
      "mean_est_loss": 110.65,
-     "share_actioned": 0.1977
+     "share_actioned": 0.1928
     },
     {
      "cluster": 3,
      "n_requests": 337,
      "mean_est_loss": 108.04,
-     "share_actioned": 0.1899
+     "share_actioned": 0.1988
     },
     {
      "cluster": 4,

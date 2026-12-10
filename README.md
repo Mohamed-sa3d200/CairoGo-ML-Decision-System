@@ -20,7 +20,7 @@
 
 ## Operational Recommendation
 
-On the 2,958 public holdout requests (`capacity = 443`, `budget = 8,874 EGP`), the `proposed` policy selects **363 actions** (`14` `CONTACT_CUSTOMER`, `109` `REASSIGN_DRIVER`, `240` `OFFER_INCENTIVE`) for **8,870 EGP** total cost and **11,038.68 EGP** simulated estimated benefit (outperforming `cost_aware` at `10,518.73 EGP` and `top_risk_contact` at `4,330.76 EGP`). Because the 8,874 EGP budget is exhausted before the 443-action capacity, budget—not operational capacity—is the binding constraint. All monetary figures are simulated under published assumptions; pilot on a small group before scaling.
+On the 2,958 public holdout requests (`capacity = 443`, `budget = 8,874 EGP`), the `proposed` policy selects **354 actions** (`10` `CONTACT_CUSTOMER`, `100` `REASSIGN_DRIVER`, `244` `OFFER_INCENTIVE`) for **8,870 EGP** total cost and **11,058.07 EGP** simulated estimated benefit (outperforming `cost_aware` at `10,583.51 EGP` and `top_risk_contact` at `4,355.64 EGP`). Because the 8,874 EGP budget is exhausted before the 443-action capacity, budget—not operational capacity—is the binding constraint. All monetary figures are simulated under published assumptions; pilot on a small group before scaling.
 
 ## Reproduction Commands (from repository root)
 
