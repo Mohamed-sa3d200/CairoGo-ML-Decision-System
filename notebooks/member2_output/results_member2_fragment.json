@@ -1,0 +1,101 @@
+{
+  "validation": {
+    "logistic": {
+      "auc": 0.8269,
+      "recall_at_15": 0.3774,
+      "brier": 0.1298,
+      "cost": 0.4064
+    },
+    "hgb": {
+      "auc": 0.9343,
+      "recall_at_15": 0.6069,
+      "brier": 0.0745,
+      "cost": 0.2443
+    },
+    "knn_scaled": {
+      "auc": 0.861,
+      "recall_at_15": 0.5098,
+      "brier": 0.1123,
+      "cost": 0.3938
+    },
+    "mlp_scaled": {
+      "auc": 0.9248,
+      "recall_at_15": 0.5928,
+      "brier": 0.0795,
+      "cost": 0.2689
+    }
+  },
+  "knn_scaling": {
+    "k": 25,
+    "scaled": {
+      "auc": 0.861,
+      "recall_at_15": 0.5098,
+      "brier": 0.1123,
+      "cost": 0.3938
+    },
+    "unscaled": {
+      "auc": 0.8972,
+      "recall_at_15": 0.5521,
+      "brier": 0.0924,
+      "cost": 0.3034
+    }
+  },
+  "nn_scaling": {
+    "scaled": {
+      "auc": 0.9248,
+      "recall_at_15": 0.5928,
+      "brier": 0.0795,
+      "cost": 0.2689
+    },
+    "unscaled": {
+      "auc": 0.8815,
+      "recall_at_15": 0.5325,
+      "brier": 0.104,
+      "cost": 0.3526
+    }
+  },
+  "nn_decision": {
+    "deploy_nn": false,
+    "best_other_model": "hgb",
+    "nn_variant": "mlp_scaled",
+    "reason": "mlp_scaled recall@15 0.5928 vs hgb 0.6069 (AUC 0.9248 vs 0.9343); NN is not clearly better -> keep the tree model."
+  },
+  "split": {
+    "train_rows": 22608,
+    "valid_rows": 5652,
+    "train_end": "2026-08-07 07:48:43",
+    "valid_start": "2026-08-07 08:00:06"
+  },
+  "self_reported_holdout_recall": 0.6606,
+  "calibration": {
+    "brier_validation": 0.0745,
+    "auc_validation": 0.9343,
+    "recall_at_15_validation": 0.6069,
+    "mean_predicted_per_bin": [
+      0.0029,
+      0.0053,
+      0.0123,
+      0.0356,
+      0.083,
+      0.1086,
+      0.1401,
+      0.2896,
+      0.6396,
+      0.9565
+    ],
+    "observed_failure_rate_per_bin": [
+      0.0018,
+      0.0,
+      0.0088,
+      0.0177,
+      0.0867,
+      0.1027,
+      0.1363,
+      0.3009,
+      0.6319,
+      0.9717
+    ],
+    "bins": "10 quantile bins on the validation split"
+  },
+  "final_model": "HistGradientBoostingClassifier(random_state=0) in a Pipeline, trained on all of trips.csv"
+}
